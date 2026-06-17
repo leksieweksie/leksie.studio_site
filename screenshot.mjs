@@ -21,12 +21,16 @@ do {
 
 const browser = await puppeteer.launch({
   executablePath: 'C:/Users/User/.cache/puppeteer/chrome/win64-149.0.7827.22/chrome-win64/chrome.exe',
-  args: ['--no-sandbox', '--disable-setuid-sandbox'],
+  args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-gpu'],
 });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1.5 });
 await page.goto(url, { waitUntil: 'networkidle2', timeout: 15000 });
 await new Promise(r => setTimeout(r, 600));
+
+// Force all CSS animations/transitions to complete instantly so screenshots show final states
+await page.addStyleTag({ content: '*, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0.001ms !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; }' });
+await new Promise(r => setTimeout(r, 150));
 
 // Scroll through the page to trigger IntersectionObserver reveals
 const pageHeight = await page.evaluate(() => document.body.scrollHeight);

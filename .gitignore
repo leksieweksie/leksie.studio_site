@@ -1,0 +1,14 @@
+# Temporary screenshots (Puppeteer QA only)
+temporary screenshots/
+
+# Intermediate logo exports (working files, not used in site)
+Brand Assets/logo-cropped.png
+Brand Assets/logo-dark-bg.png
+Brand Assets/logo-nav.png
+Brand Assets/logo-white.png
+Brand Assets/icon.png
+Brand Assets/logo.png
+
+# System
+.DS_Store
+Thumbs.db

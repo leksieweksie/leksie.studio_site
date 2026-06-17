@@ -10,17 +10,20 @@
 <link rel="canonical" href="https://leksie.studio/">
 <meta property="og:title" content="Premium Web Design Agency Phuket | Leksie.studio">
 <meta property="og:description" content="High-performance websites for high-value businesses. Starting from $2,500.">
-<meta property="og:image" content="https://leksie.studio/Brand%20Assets/Logo_Full.png">
+<meta property="og:image" content="https://leksie.studio/Brand%20Assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leksie.studio/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Premium Web Design Agency Phuket | Leksie.studio">
 <meta name="twitter:description" content="High-performance websites for high-value businesses. Starting from $2,500.">
-<link rel="icon" type="image/png" href="Brand Assets/Logo_Mini.png">
+<meta name="twitter:image" content="https://leksie.studio/Brand%20Assets/og-image.png">
+<link rel="icon" type="image/png" href="Brand Assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+<!-- Tailwind CDN removed — unused, was triggering style-recalculation that restarted CSS animations -->
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"Leksie.studio","description":"Premium web design agency in Phuket, Thailand. High-performance, conversion-driven websites for high-value businesses.","url":"https://leksie.studio","address":{"@type":"PostalAddress","addressLocality":"Phuket","addressCountry":"TH"},"geo":{"@type":"GeoCoordinates","latitude":7.8804,"longitude":98.3923},"priceRange":"$$$","hasOfferCatalog":{"@type":"OfferCatalog","name":"Web Design Services","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Design"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Development"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"SEO"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Hosting"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Website Maintenance"}}]}}
@@ -56,19 +59,27 @@ body {
 
 /* ── Nav ── */
 #navbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  padding: 1.5rem 2rem;
-  transition: background 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
-  border-bottom: 1px solid transparent;
+  position: fixed; top: 1.25rem; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: center;
+  padding: 0 1.5rem;
+  pointer-events: none;
 }
-#navbar.scrolled {
-  background: rgba(11,18,32,0.88);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  padding: 1rem 2rem;
-  border-color: rgba(255,255,255,0.05);
+.nav-inner {
+  pointer-events: all;
+  width: 100%; max-width: 1000px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.6rem 0.75rem 0.6rem 1.25rem;
+  background: rgba(11,18,32,0.7);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.05) inset;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
 }
-.nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; }
+#navbar.scrolled .nav-inner {
+  background: rgba(11,18,32,0.92);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.06) inset;
+}
 .nav-link {
   font-size: 0.84rem; color: var(--gray); text-decoration: none;
   transition: color 0.2s; position: relative; padding-bottom: 2px;
@@ -120,31 +131,86 @@ body {
     radial-gradient(ellipse 50% 40% at 85% 80%, rgba(47,107,255,0.07) 0%, transparent 55%),
     var(--navy);
 }
+/* lines fade out at the bottom instead of hard-clipping */
+#hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 22%;
+  background: linear-gradient(to bottom, transparent, var(--navy));
+  pointer-events: none; z-index: 5;
+}
 .bg-paths { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .bg-paths svg { width: 100%; height: 100%; }
 
-/* Path draw animation */
-@keyframes pathDraw {
-  0%   { stroke-dashoffset: 3000; opacity: 0.3; }
-  50%  { opacity: 0.65; }
-  100% { stroke-dashoffset: 0; opacity: 0.3; }
+/* ── Background lines ── */
+@keyframes bgGlow {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
 }
-.bg-path {
-  stroke-dasharray: 3000;
-  animation: pathDraw var(--dur, 22s) linear infinite;
+#pp1 { animation: bgGlow  9s ease-in-out infinite; }
+#pp2 { animation: bgGlow 12s ease-in-out infinite -4s; }
+
+/* dashDraw: from = inline stroke-dashoffset (full length = invisible), to = 0 (fully drawn).
+   alternate direction creates a continuous draw-in / erase cycle per path. */
+@keyframes dashDraw {
+  to { stroke-dashoffset: 0; }
 }
 
-/* Hero text */
-.hero-letter {
-  display: inline-block;
+/* ── Hero entrance — CSS TRANSITIONS triggered by JS class add.
+      Transitions cannot restart on their own the way CSS animations can.
+      Once .in is added, the element is permanently visible. ── */
+.hero-fade {
   opacity: 0;
-  transform: translateY(55px);
-  transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+  transform: translateY(20px);
+  transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1),
+              transform 0.9s cubic-bezier(0.16,1,0.3,1);
 }
-.hero-sub, .hero-ctas {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.75s cubic-bezier(0.16,1,0.3,1), transform 0.75s cubic-bezier(0.16,1,0.3,1);
+.hero-fade.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── Hero two-column layout ── */
+.hero-grid {
+  position: relative; z-index: 10;
+  width: 100%; max-width: 1320px; margin: 0 auto; padding: 8rem 2.5rem 5rem;
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center;
+}
+.hero-left { text-align: left; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  padding: 0.4rem 0.9rem; margin-bottom: 1.5rem;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 100px; font-size: 0.78rem; color: var(--gray); font-weight: 400;
+}
+.status-pill .dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #36d399;
+  box-shadow: 0 0 0 3px rgba(54,211,153,0.18); flex-shrink: 0;
+}
+.hero-card {
+  background: rgba(17,24,39,0.72);
+  border: 1px solid rgba(255,255,255,0.08); border-radius: 1.5rem; padding: 2.5rem;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.45), 0 2px 10px rgba(0,0,0,0.3);
+}
+.hero-card-title {
+  font-family: 'Cinzel', serif; font-size: 1.35rem; font-weight: 600;
+  color: #fff; margin: 0 0 1.75rem; letter-spacing: -0.01em;
+}
+/* native <select> styled to match .field */
+select.field {
+  appearance: none; -webkit-appearance: none; -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23AAB2C0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 1rem center; background-size: 14px;
+  padding-right: 2.5rem; cursor: pointer;
+}
+select.field option { background: #111827; color: #fff; }
+select.field.placeholder { color: rgba(170,178,192,0.38); }
+
+/* ── Cal.com booking embed ── */
+#cal-inline {
+  width: 100%; min-height: 600px; overflow: hidden; border-radius: 1rem;
+  border: 1px solid rgba(255,255,255,0.07); background: rgba(17,24,39,0.4);
 }
 
 /* Scroll bob */
@@ -254,15 +320,15 @@ body {
 .field {
   width: 100%; background: rgba(255,255,255,0.04);
   border: 1px solid rgba(255,255,255,0.1); border-radius: 0.625rem;
-  padding: 0.8rem 1.125rem; color: #fff; font-family: 'Inter', sans-serif;
-  font-size: 0.875rem; outline: none;
+  padding: 0.95rem 1.25rem; color: #fff; font-family: 'Inter', sans-serif;
+  font-size: 0.975rem; outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .field:focus { border-color: rgba(62,33,252,0.55); box-shadow: 0 0 0 3px rgba(62,33,252,0.1); }
 .field::placeholder { color: rgba(170,178,192,0.38); }
 .field-label {
-  display: block; font-size: 0.73rem; font-weight: 500; color: var(--gray);
-  margin-bottom: 0.4rem; letter-spacing: 0.08em; text-transform: uppercase;
+  display: block; font-size: 0.78rem; font-weight: 500; color: var(--gray);
+  margin-bottom: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase;
 }
 
 /* ── Reveal ── */
@@ -303,6 +369,8 @@ body {
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr !important; }
   .about-grid .photo-wrap { max-width: 320px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; padding: 7rem 1.5rem 3.5rem; }
+  .hero-card { padding: 1.5rem; }
 }
 @media (max-width: 768px) {
   .nav-links { display: none !important; }
@@ -319,8 +387,8 @@ body {
 <header>
   <nav id="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="/" aria-label="Leksie.studio home" style="display:inline-flex;align-items:center;background:#fff;border-radius:8px;padding:5px 12px;">
-        <img id="logo-full" src="Brand Assets/Logo_Full.png" alt="Leksie.studio" style="height:26px;width:auto;display:block;">
+      <a href="/" aria-label="Leksie.studio home" style="display:inline-flex;align-items:center;">
+        <img id="logo-full" src="Brand Assets/logo-final.png" alt="Leksie.studio" width="180" height="48" style="height:48px;width:auto;display:block;">
       </a>
       <div class="nav-links" style="display:flex;gap:2.25rem;align-items:center;">
         <a href="#services" class="nav-link">Services</a>
@@ -362,19 +430,59 @@ body {
   <div class="bg-paths" id="pp1" aria-hidden="true"><svg viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice"></svg></div>
   <div class="bg-paths" id="pp2" aria-hidden="true"><svg viewBox="0 0 696 316" fill="none" preserveAspectRatio="xMidYMid slice"></svg></div>
 
-  <div style="position:relative;z-index:10;text-align:center;padding:2rem;max-width:860px;margin:0 auto;">
-    <span class="label" style="margin-bottom:1.25rem;">Web Design · Phuket, Thailand</span>
-    <h1 id="hero-h1" class="hero-h1" style="font-family:'Cinzel',serif;font-size:clamp(3.25rem,7.5vw,6.5rem);font-weight:700;line-height:1.06;letter-spacing:-0.03em;color:#fff;margin:0 0 1.5rem;">Built to Perform.</h1>
-    <p class="hero-sub" style="font-size:clamp(0.975rem,1.8vw,1.15rem);color:var(--gray);line-height:1.75;max-width:520px;margin:0 auto 2.5rem;">We design and build high-performance websites for businesses that demand more from their digital presence.</p>
-    <div class="hero-ctas" style="display:flex;gap:0.875rem;justify-content:center;flex-wrap:wrap;">
-      <a href="#contact" class="btn-primary">Book a Free Consultation <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      <a href="#services" class="btn-ghost">See Our Services</a>
-    </div>
-  </div>
+  <div class="hero-grid">
 
-  <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;opacity:0.35;" aria-hidden="true">
-    <span class="scroll-bob" style="font-size:0.63rem;letter-spacing:0.18em;text-transform:uppercase;font-family:'Inter',sans-serif;color:var(--gray);">Scroll</span>
-    <svg class="scroll-bob" style="color:var(--gray);animation-delay:0.15s;" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <!-- ── Left: pitch ── -->
+    <div class="hero-left">
+      <span class="status-pill hero-fade"><span class="dot"></span>Available for work · Phuket, Thailand</span>
+      <h1 id="hero-h1" class="hero-h1 hero-fade" style="font-family:'Cinzel',serif;font-size:clamp(3.5rem,6.5vw,6rem);font-weight:700;line-height:1.07;letter-spacing:-0.03em;color:#fff;margin:0 0 1.75rem;">Built to <em style="font-family:'Playfair Display',serif;font-style:italic;font-weight:400;background:linear-gradient(120deg,#ffe48a 0%,#f5c842 45%,#d4a017 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:0.01em;">Perform.</em></h1>
+      <p class="hero-sub hero-fade" style="font-size:clamp(1.1rem,2vw,1.3rem);color:#d0d6e0;line-height:1.8;max-width:500px;margin:0 0 2.5rem;font-weight:400;letter-spacing:0.01em;">We design and build high-performance websites for businesses that demand more from their digital presence.</p>
+      <div class="hero-ctas hero-fade" style="display:flex;gap:0.875rem;flex-wrap:wrap;">
+        <a href="#contact" class="btn-primary">Schedule a call <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <button type="button" id="get-in-touch" class="btn-ghost">Get in touch</button>
+      </div>
+    </div>
+
+    <!-- ── Right: enquiry form ── -->
+    <div class="hero-card hero-fade">
+      <h2 class="hero-card-title">Tell us about your project</h2>
+      <form id="contact-form" action="#" method="POST" novalidate style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+          <div>
+            <label class="field-label" for="f-name">Name</label>
+            <input type="text" id="f-name" name="name" class="field" placeholder="Your name" required autocomplete="name">
+          </div>
+          <div>
+            <label class="field-label" for="f-email">Email</label>
+            <input type="email" id="f-email" name="email" class="field" placeholder="your@email.com" required autocomplete="email">
+          </div>
+        </div>
+        <div>
+          <label class="field-label" for="f-subject">Subject</label>
+          <select id="f-subject" name="subject" class="field placeholder" required>
+            <option value="" disabled selected>Select one</option>
+            <option value="Web Design">Web Design</option>
+            <option value="Development">Development</option>
+            <option value="SEO">SEO</option>
+            <option value="Hosting">Hosting</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Other">Other / Not sure</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" class="field" rows="4" placeholder="How can we help?" required style="resize:vertical;min-height:96px;"></textarea>
+        </div>
+        <div id="form-ok" style="display:none;padding:0.875rem 1.25rem;background:rgba(62,33,252,0.1);border:1px solid rgba(62,33,252,0.28);border-radius:0.625rem;color:#fff;font-size:0.875rem;text-align:center;">
+          Message sent. We'll be in touch within 24 hours.
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:0.25rem;">
+          Submit enquiry
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+    </div>
+
   </div>
 </section>
 
@@ -658,39 +766,15 @@ body {
 <!-- ════════ CONTACT ════════ -->
 <section id="contact" style="padding:7rem 2rem;position:relative;overflow:hidden;" aria-label="Contact and book a consultation">
   <div aria-hidden="true" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(62,33,252,0.09) 0%,transparent 68%);pointer-events:none;"></div>
-  <div style="max-width:640px;margin:0 auto;position:relative;z-index:1;">
-    <div class="reveal" style="text-align:center;margin-bottom:3rem;">
-      <span class="label">Get Started</span>
-      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:600;color:#fff;margin:0 0 1rem;letter-spacing:-0.025em;">Start the Conversation.</h2>
-      <p style="color:var(--gray);line-height:1.75;font-size:0.92rem;margin:0;">Tell us about your project. We'll review and respond within 24 hours.</p>
+  <div style="max-width:1000px;margin:0 auto;position:relative;z-index:1;">
+    <div class="reveal" style="text-align:center;margin-bottom:2.75rem;">
+      <span class="label">Project Kick Off</span>
+      <h2 style="font-family:'Cinzel',serif;font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:600;color:#fff;margin:0 0 1rem;letter-spacing:-0.025em;">Book Your Free Consultation.</h2>
+      <p style="color:var(--gray);line-height:1.75;font-size:0.92rem;margin:0;">Pick a time that suits you — a quick 15-minute intro call to talk through your project. No pressure.</p>
     </div>
-    <form class="reveal" id="contact-form" action="#" method="POST" novalidate style="display:flex;flex-direction:column;gap:1rem;">
-      <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-        <div>
-          <label class="field-label" for="f-name">Name</label>
-          <input type="text" id="f-name" name="name" class="field" placeholder="Your name" required autocomplete="name">
-        </div>
-        <div>
-          <label class="field-label" for="f-email">Email</label>
-          <input type="email" id="f-email" name="email" class="field" placeholder="your@email.com" required autocomplete="email">
-        </div>
-      </div>
-      <div>
-        <label class="field-label" for="f-biz">Business Name</label>
-        <input type="text" id="f-biz" name="business" class="field" placeholder="Your business" autocomplete="organization">
-      </div>
-      <div>
-        <label class="field-label" for="f-msg">Message</label>
-        <textarea id="f-msg" name="message" class="field" rows="5" placeholder="Tell us about your project — goals, timeline, and what you need." required style="resize:vertical;min-height:115px;"></textarea>
-      </div>
-      <div id="form-ok" style="display:none;padding:0.875rem 1.25rem;background:rgba(62,33,252,0.1);border:1px solid rgba(62,33,252,0.28);border-radius:0.625rem;color:#fff;font-size:0.875rem;text-align:center;">
-        Message sent. We'll be in touch within 24 hours.
-      </div>
-      <button type="submit" class="btn-primary" style="align-self:flex-start;margin-top:0.25rem;">
-        Send Message
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-    </form>
+
+    <!-- Cal.com inline booking embed -->
+    <div class="reveal" id="cal-inline" aria-label="Booking calendar"></div>
   </div>
 </section>
 
@@ -700,8 +784,8 @@ body {
 <footer style="padding:3rem 2rem;border-top:1px solid rgba(255,255,255,0.055);" role="contentinfo">
   <div style="max-width:1200px;margin:0 auto;">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2rem;margin-bottom:2.5rem;">
-      <a href="/" aria-label="Leksie.studio home" style="display:inline-flex;align-items:center;background:#fff;border-radius:6px;padding:4px 10px;">
-        <img src="Brand Assets/Logo_Full.png" alt="Leksie.studio" style="height:22px;width:auto;display:block;" loading="lazy">
+      <a href="/" aria-label="Leksie.studio home" style="display:inline-flex;align-items:center;">
+        <img src="Brand Assets/logo-final.png" alt="Leksie.studio" width="180" height="48" style="height:48px;width:auto;display:block;" loading="lazy">
       </a>
       <nav aria-label="Footer navigation">
         <ul style="display:flex;flex-wrap:wrap;gap:1.75rem;list-style:none;margin:0;padding:0;">
@@ -756,65 +840,43 @@ function checkNav() {
 checkNav();
 window.addEventListener('resize', checkNav);
 
-// ── BackgroundPaths ─────────────────────────────────
+// ── BackgroundPaths ────────────────────────────────────────────────────
+// Each path animates stroke-dashoffset (draw-in/erase) at staggered timing.
+// fill-mode: none (default) — no opacity:0 snap on restart.
 function buildPaths(containerId, pos) {
   const svg = document.querySelector('#' + containerId + ' svg');
+  const colors = ['#3E21FC', '#2F6BFF', '#6b46fe'];
   for (let i = 0; i < 36; i++) {
     const p = pos;
     const d = `M-${380-i*5*p} -${189+i*6}C-${380-i*5*p} -${189+i*6} -${312-i*5*p} ${216-i*6} ${152-i*5*p} ${343-i*6}C${616-i*5*p} ${470-i*6} ${684-i*5*p} ${875-i*6} ${684-i*5*p} ${875-i*6}`;
     const el = document.createElementNS('http://www.w3.org/2000/svg','path');
     el.setAttribute('d', d);
-    el.setAttribute('stroke', i % 3 === 0 ? '#2F6BFF' : '#3E21FC');
-    el.setAttribute('stroke-width', String(0.5 + i * 0.03));
+    el.setAttribute('stroke', colors[i % 3]);
+    el.setAttribute('stroke-width', String(0.5 + i * 0.05));
     el.setAttribute('fill', 'none');
-    el.classList.add('bg-path');
-    el.style.setProperty('--dur', (20 + i * 0.55) + 's');
-    el.style.animationDelay = (-i * 0.65) + 's';
-    el.style.strokeOpacity = String(0.07 + i * 0.004);
+    el.style.strokeOpacity = String(+(0.15 + i * 0.009).toFixed(3));
     svg.appendChild(el);
+    // Measure path length now that it's in the DOM, then animate draw-in/erase
+    const len = Math.round(el.getTotalLength());
+    el.style.strokeDasharray = String(len);
+    el.style.strokeDashoffset = String(len); // start invisible; CSS 'from' = this value
+    const dur = 16 + i * 0.6; // 16s → 37s, slow & elegant
+    el.style.animation = `dashDraw ${dur}s ease-in-out infinite alternate`;
+    el.style.animationDelay = `-${(i * 0.55) % dur}s`; // stagger: each path mid-cycle
   }
 }
 buildPaths('pp1', 1);
 buildPaths('pp2', -1);
 
-// ── Hero letter animation (JS transitions — Puppeteer-safe) ─
+// ── Hero entrance — setTimeout + class toggle drives CSS transitions.
+// Transitions cannot spontaneously restart. Once .in is added, done.
 (function() {
-  const h1 = document.getElementById('hero-h1');
-  const sub = document.querySelector('.hero-sub');
-  const ctas = document.querySelector('.hero-ctas');
-  const text = h1.textContent;
-  h1.textContent = '';
-  let delayMs = 280;
-  const letters = [];
-
-  text.split(' ').forEach((word) => {
-    const ws = document.createElement('span');
-    ws.style.cssText = 'display:inline-block;margin-right:0.22em;';
-    word.split('').forEach((ch) => {
-      const s = document.createElement('span');
-      s.textContent = ch;
-      s.classList.add('hero-letter');
-      letters.push({ el: s, delay: delayMs });
-      delayMs += 32;
-      ws.appendChild(s);
-    });
-    h1.appendChild(ws);
-    delayMs += 70;
+  // DOM order: status-pill, h1, sub, ctas, form-card
+  const targets = document.querySelectorAll('.hero-fade');
+  const delays  = [0, 140, 280, 420, 200];
+  targets.forEach((el, i) => {
+    setTimeout(() => el.classList.add('in'), delays[i] ?? i * 150);
   });
-
-  // Trigger each letter via setTimeout so rAF + compositing sees final state
-  letters.forEach(({ el, delay }) => {
-    setTimeout(() => {
-      requestAnimationFrame(() => {
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
-    }, delay);
-  });
-
-  // Sub and CTAs
-  setTimeout(() => { requestAnimationFrame(() => { sub.style.opacity='1'; sub.style.transform='none'; }); }, 1100);
-  setTimeout(() => { requestAnimationFrame(() => { ctas.style.opacity='1'; ctas.style.transform='none'; }); }, 1400);
 })();
 
 // ── Scroll reveal ───────────────────────────────────
@@ -842,14 +904,44 @@ function switchTab(btn, id) {
   document.getElementById('tp-' + id).classList.add('active');
 }
 
-// ── Contact form ────────────────────────────────────
+// ── Hero form (now in the hero) ─────────────────────
+const subjectSel = document.getElementById('f-subject');
+// keep the muted "Select one" colour until a real option is chosen
+subjectSel.addEventListener('change', () => subjectSel.classList.remove('placeholder'));
+
 document.getElementById('contact-form').addEventListener('submit', function(e) {
   e.preventDefault();
   // Wire up: this.action = 'https://formspree.io/f/YOUR_ID'
   const ok = document.getElementById('form-ok');
   const btn = this.querySelector('button[type=submit]');
   ok.style.display = 'block'; btn.style.display = 'none';
-  setTimeout(() => { this.reset(); ok.style.display = 'none'; btn.style.display = 'inline-flex'; }, 5000);
+  setTimeout(() => {
+    this.reset(); subjectSel.classList.add('placeholder');
+    ok.style.display = 'none'; btn.style.display = 'inline-flex';
+  }, 5000);
+});
+
+// "Get in touch" → focus the form (scrolls into view on mobile where it stacks below)
+document.getElementById('get-in-touch').addEventListener('click', () => {
+  const name = document.getElementById('f-name');
+  name.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(() => name.focus({ preventScroll: true }), 400);
+});
+
+// ── Cal.com inline booking embed ────────────────────
+const CAL_LINK = "leksie/free-consultation";
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "booking", { origin: "https://app.cal.com" });
+Cal.ns.booking("inline", {
+  elementOrSelector: "#cal-inline",
+  config: { layout: "month_view", theme: "dark" },
+  calLink: CAL_LINK,
+});
+Cal.ns.booking("ui", {
+  theme: "dark",
+  cssVarsPerTheme: { dark: { "cal-brand": "#3E21FC" } },
+  hideEventTypeDetails: false,
+  layout: "month_view",
 });
 </script>
 </body>
